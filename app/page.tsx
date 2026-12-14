@@ -1,11 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import LoginForm from "@/components/LoginForm";
 import { formatKst } from "@/lib/time";
 import { loadSummaries, sessionWithRole, statusOf } from "@/lib/contest";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
+  // Supabase가 허용 목록에 없는 redirect_to 대신 Site URL(첫 화면)로 ?code= 를 붙여 돌려보내는 경우를 받는다
+  const { code } = await searchParams;
+  if (code && /^[0-9a-zA-Z-]{8,}$/.test(code)) redirect(`/auth/callback?code=${encodeURIComponent(code)}`);
   const { user, profile } = await sessionWithRole();
   const contests = await loadSummaries();
   return (
