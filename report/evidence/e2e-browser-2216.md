@@ -18,3 +18,4 @@
 | R-10 | 통과 | 응시자2 내 답안: 22:25:08에는 correct-choice 없음, 22:26:21(공개 시각 22:26 뒤)에는 정답 5개 표시(R10-reveal-after.jpg, build-sha 1e8c129) |
 | B-7 | 실패(설정) | 22:27 login-github → Supabase /auth/v1/authorize?provider=github&redirect_to=https://quiz-contest-eta.vercel.app/auth/callback 로 이동했으나 HTTP 400 「Unsupported provider: provider is not enabled」(B7-github-provider-not-enabled.jpg). 앱 쪽 요청은 맞고, Supabase GitHub 공급자가 아직 켜지지 않음 |
 | B-7 | 고친 뒤 통과 | 22:31 Supabase GitHub 공급자에 Client ID·Secret 저장 뒤 login-github → github.com 「Sign in to GitHub to continue to quiz-contest」(B7-github-login-page.jpg) |
+| 깃허브 로그인 | 통과 | 22:56 깃허브 계정 로그인 → 역할(응시자) 정함 → 첫 화면 머리글 「깃허브 응시자 (응시자)」(github-login-app.jpg, build-sha fabd37c). 직후 머리글이 갱신되지 않은 틀린 곳 2 발견 |
