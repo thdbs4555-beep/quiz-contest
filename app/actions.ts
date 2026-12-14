@@ -159,7 +159,10 @@ export async function submitAnswers(
     p_answers: answers,
   });
   if (error) return ok(toResult(error.message));
-  revalidatePath(`/contests/${contestId}`);
+  // revalidatePath를 부르지 않는다: 부르면 응시 화면이 서버에서 다시 그려져
+  // result의 「제출」 대신 제출된 응시용 「막힘」 화면으로 바뀐다(report/evidence/bug1).
+  // 대회·내 답안 화면은 force-dynamic이라 다음 방문 때 새 값을 읽는다.
+  void contestId;
   const r = data as { status: string; score: number; elapsed: number };
   if (r.status === "late")
     return ok(`지각: 제한 시간(5분)이 지나 제출되었습니다. 0점으로 처리됩니다(걸린 시간 ${r.elapsed}초)`);
