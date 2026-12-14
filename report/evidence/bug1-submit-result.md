@@ -1,6 +1,6 @@
 # 틀린 곳 1: 제출 뒤 result에 「제출」이 아니라 「막힘」이 나옴
 
-- 발견: 2026-12-14 13:14 KST, 배포 build-sha 605a94b (캡처 bug1-submit-result-before.jpg의 Footer)
+- 발견: 2026-12-14 22:14 KST (처음 기록에 셸 시간대 오류로 13:14로 잘못 적었던 것을 고침), 배포 build-sha 605a94b (캡처 bug1-submit-result-before.jpg의 Footer)
 - git log -1 --oneline (고치기 전): baee0a4 test: 채점용 계정 5개·역할 확인 캡처(E-3)
 - 재현: 응시자1로 「시험 대회 1」 응시 → 답 5개 선택 → submit-answers
 - 기대(공고 기본 기능 ③): result 첫 낱말 「제출」
