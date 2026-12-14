@@ -15,3 +15,5 @@
 | B-4 | 통과 | 응시자1 my-score 4(1개 일부러 틀림), my-answer-row 5, my-choice 5, 공개 전 correct-choice 0개, 행 안 정답/오답/맞음/틀림/✓ 없음 |
 | B-5 | 통과 | 순위표 1 | 응시자2 | 5 | 13, 2 | 응시자1 | 4 | 29 |
 | B-6 | 통과 | 로그아웃 상태에서 순위표 같은 행 |
+| R-10 | 통과 | 응시자2 내 답안: 22:25:08에는 correct-choice 없음, 22:26:21(공개 시각 22:26 뒤)에는 정답 5개 표시(R10-reveal-after.jpg, build-sha 1e8c129) |
+| B-7 | 실패(설정) | 22:27 login-github → Supabase /auth/v1/authorize?provider=github&redirect_to=https://quiz-contest-eta.vercel.app/auth/callback 로 이동했으나 HTTP 400 「Unsupported provider: provider is not enabled」(B7-github-provider-not-enabled.jpg). 앱 쪽 요청은 맞고, Supabase GitHub 공급자가 아직 켜지지 않음 |
