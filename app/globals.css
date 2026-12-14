@@ -136,3 +136,21 @@ td {
   padding: 0.4rem 0.5rem;
   text-align: left;
 }
+
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.list { list-style: none; padding: 0; }
+.list > li { margin: 0.5rem 0; }
+.badge { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 4px; font-size: 0.85rem; }
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.warn { color: var(--warn); }
+.result { min-height: 1.5em; font-weight: 600; }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.qbody { font-weight: 600; white-space: pre-wrap; }
+.choice { display: block; font-weight: normal; margin: 0.25rem 0; }
+button.secondary { background: #fff; color: var(--warn); border-color: var(--warn); }
+a.button { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 4px; background: var(--accent); color: #fff; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 0.5rem 0; }
