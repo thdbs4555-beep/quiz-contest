@@ -8,3 +8,7 @@
 - 틀린 곳: app/actions.ts 의 submitAnswers 안 revalidatePath(`/contests/${contestId}`)
   - 서버 액션 안의 revalidatePath가 현재 경로(/attempt)까지 새로 그리게 해, 제출된 응시용 「막힘」 화면으로 바뀜
 - 클로드가 화면 코드를 쓸 때 「제출」 문구가 나오도록 만들었다고 보았으나, 실제 배포에서 확인하니 나오지 않았음
+
+## 고친 뒤 (같은 시험 재실행)
+- 고친 커밋: 99b01d7 fix: 제출 뒤 응시 화면을 다시 그리지 않아 result에 「제출」이 남게 함 (app/actions.ts submitAnswers에서 revalidatePath 제거)
+- 배포 build-sha 99b01d7에서 응시자2로 같은 절차 → result: 「제출: 답안을 제출했습니다(걸린 시간 13초)」 (캡처 bug1-submit-result-after.jpg)
