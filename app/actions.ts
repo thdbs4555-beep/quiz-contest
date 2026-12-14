@@ -21,6 +21,7 @@ export async function loginWithPassword(_: ActionState, fd: FormData): Promise<A
     password: str(fd, "password"),
   });
   if (error) return ok("실패: 로그인하지 못했습니다(" + error.message + ")");
+  revalidatePath("/", "layout");
   redirect("/");
 }
 
@@ -41,6 +42,7 @@ export async function loginWithGithub() {
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
+  revalidatePath("/", "layout");
   redirect("/");
 }
 
@@ -51,6 +53,8 @@ export async function chooseRole(_: ActionState, fd: FormData): Promise<ActionSt
     p_display_name: str(fd, "display_name"),
   });
   if (error) return ok(toResult(error.message));
+  // 머리글(layout)의 이름·역할을 새로 그린다
+  revalidatePath("/", "layout");
   redirect("/");
 }
 
